@@ -16,6 +16,7 @@ public:
     bool checkColumn(int column, int number);
     bool checkBox(int row, int column, int number);
     bool isValidMove(int row, int column, int number);
+    void loadPuzzle();
 };
 
 #endif
