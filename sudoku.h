@@ -11,6 +11,7 @@ private:
 public:
     Sudoku();
     int getNumber(int row, int column);
+    void setNumber(int row, int column, int number);
 };
 
 #endif

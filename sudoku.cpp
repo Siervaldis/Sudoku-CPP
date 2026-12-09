@@ -11,3 +11,7 @@ Sudoku::Sudoku() {
 int Sudoku::getNumber(int row, int column) {
     return board[row][column];
 }
+// Ievieto skaitli noraditajā spēles lauikuma šūnā
+void Sudoku::setNumber(int row, int column, int number) {
+    board[row][column] = number;
+}
