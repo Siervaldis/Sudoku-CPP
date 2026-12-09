@@ -15,3 +15,12 @@ int Sudoku::getNumber(int row, int column) {
 void Sudoku::setNumber(int row, int column, int number) {
     board[row][column] = number;
 }
+//pārbauda vai rindā nav jau ievietots tāds skaitlis
+bool Sudoku::checkRow(int row, int number) {
+    for (int i = 0; i < 9; i++) {
+        if (board[row][i] == number) {
+            return false;
+        }
+    }
+    return true;
+}
