@@ -10,6 +10,7 @@ private:
 
 public:
     Sudoku();
+    int getNumber(int row, int column);
 };
 
 #endif

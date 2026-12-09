@@ -7,3 +7,7 @@ Sudoku::Sudoku() {
         }
     }
 }
+// Atgriež norādītās spēles laukuma šūnas vērtību.
+int Sudoku::getNumber(int row, int column) {
+    return board[row][column];
+}
