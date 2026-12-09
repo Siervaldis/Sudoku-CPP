@@ -45,3 +45,12 @@ bool Sudoku::checkBox(int row, int column, int number) {
     }
     return true;
 }
+//pārbauda vai gājiens atbild spēlēs noteikumiem (visas parbaudes kopā)
+bool Sudoku::isValidMove(int row, int column, int number) {
+    if (checkRow(row, number) &&
+        checkColumn(column, number) &&
+        checkBox(row, column, number)) {
+        return true;
+    }
+    return false;
+}
