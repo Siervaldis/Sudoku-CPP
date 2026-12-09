@@ -1,0 +1,15 @@
+// Aizsardzība pret atkārtotu galvenes faila iekļaušanu.
+// Avots: https://www.learncpp.com/cpp-tutorial/header-guards/
+
+#ifndef SUDOKU_H
+#define SUDOKU_H
+
+class Sudoku {
+private:
+    int board[9][9];
+
+public:
+    Sudoku();
+};
+
+#endif

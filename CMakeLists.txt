@@ -10,6 +10,6 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 
-add_executable(Sudoku main.cpp)
+add_executable(Sudoku main.cpp sudoku.cpp)
 
 target_link_libraries(Sudoku PRIVATE Qt6::Widgets)
