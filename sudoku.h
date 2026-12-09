@@ -14,6 +14,7 @@ public:
     void setNumber(int row, int column, int number);
     bool checkRow(int row, int number);
     bool checkColumn(int column, int number);
+    bool checkBox(int row, int column, int number);
 };
 
 #endif

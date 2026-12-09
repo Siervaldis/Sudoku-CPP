@@ -32,3 +32,16 @@ bool Sudoku::checkColumn(int column, int number) {
     }
     return true;
 }
+//pārbauda vai skaitli drīkst ievietot 3x3 blokā (AI help)
+bool Sudoku::checkBox(int row, int column, int number) {
+    int startRow = (row / 3) * 3;
+    int startColumn = (column / 3) * 3;
+    for (int i = startRow; i < startRow + 3; i++) {
+        for (int j = startColumn; j < startColumn + 3; j++) {
+            if (board[i][j] == number) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
