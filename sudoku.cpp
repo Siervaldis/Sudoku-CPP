@@ -24,3 +24,11 @@ bool Sudoku::checkRow(int row, int number) {
     }
     return true;
 }
+bool Sudoku::checkColumn(int column, int number) {
+    for (int i = 0; i < 9; i++) {
+        if (board[i][column] == number) {
+            return false;
+        }
+    }
+    return true;
+}
