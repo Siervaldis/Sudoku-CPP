@@ -8,6 +8,7 @@ class Sudoku {
 private:
     int board[9][9];
     bool fixed[9][9];
+    int mistakes;
 
 public:
     Sudoku();
@@ -20,6 +21,9 @@ public:
     void loadPuzzle();
     bool isComplete();
     bool isFixed(int row, int column);
+    int getMistakes();
+    void addMistake();
+    void resetMistakes();
 };
 
 #endif

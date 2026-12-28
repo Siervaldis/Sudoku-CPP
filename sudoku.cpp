@@ -1,6 +1,7 @@
 #include "sudoku.h"
 
 Sudoku::Sudoku() {
+    mistakes = 0;
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
             board[i][j] = 0;
@@ -63,6 +64,8 @@ bool Sudoku::isValidMove(int row, int column, int number) {
 }
 // Ielādē iepriekš sagatavotu Sudoku spēles laukumu (AI generated).
 void Sudoku::loadPuzzle() {
+    resetMistakes();
+
     int puzzle[9][9] = {
         {5, 3, 0, 0, 7, 0, 0, 0, 0},
         {6, 0, 0, 1, 9, 5, 0, 0, 0},
@@ -102,4 +105,18 @@ bool Sudoku::isComplete() {
 // Pārbauda, vai šūna ir aizsargāta.
 bool Sudoku::isFixed(int row, int column) {
     return fixed[row][column];
+}
+// Atgriež spēlētāja kļūdu skaitu.
+int Sudoku::getMistakes() {
+    return mistakes;
+}
+
+// Palielina kļūdu skaitu par vienu.
+void Sudoku::addMistake() {
+    mistakes++;
+}
+
+// Atiestata kļūdu skaitītāju.
+void Sudoku::resetMistakes() {
+    mistakes = 0;
 }
