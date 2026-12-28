@@ -7,6 +7,7 @@
 class Sudoku {
 private:
     int board[9][9];
+    bool fixed[9][9];
 
 public:
     Sudoku();
@@ -18,6 +19,7 @@ public:
     bool isValidMove(int row, int column, int number);
     void loadPuzzle();
     bool isComplete();
+    bool isfixed(int row, int column);
 };
 
 #endif

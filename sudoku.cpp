@@ -4,6 +4,7 @@ Sudoku::Sudoku() {
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
             board[i][j] = 0;
+            fixed[i][j] = false;
         }
     }
 }
@@ -70,6 +71,14 @@ void Sudoku::loadPuzzle() {
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
             board[i][j] = puzzle[i][j];
+
+            // Atzīmē sākotnēji dotos skaitļus kā aizsargātus.
+            if (puzzle[i][j] != 0) {
+                fixed[i][j] = true;
+            }
+            else {
+                fixed[i][j] = false;
+            }
         }
     }
 }
@@ -83,4 +92,8 @@ bool Sudoku::isComplete() {
         }
     }
     return true;
+}
+// Pārbauda, vai šūna ir aizsargāta.
+bool Sudoku::isFixed(int row, int column) {
+    return fixed[row][column];
 }
