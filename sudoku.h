@@ -19,7 +19,7 @@ public:
     bool isValidMove(int row, int column, int number);
     void loadPuzzle();
     bool isComplete();
-    bool isfixed(int row, int column);
+    bool isFixed(int row, int column);
 };
 
 #endif

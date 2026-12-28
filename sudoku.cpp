@@ -14,7 +14,10 @@ int Sudoku::getNumber(int row, int column) {
 }
 // Ievieto skaitli noraditajā spēles lauikuma šūnā
 void Sudoku::setNumber(int row, int column, int number) {
-    board[row][column] = number;
+    if (isFixed(row, column)==0) {
+        board[row][column] = number;
+    }
+
 }
 //pārbauda vai rindā nav jau ievietots tāds skaitlis
 bool Sudoku::checkRow(int row, int number) {
@@ -48,6 +51,9 @@ bool Sudoku::checkBox(int row, int column, int number) {
 }
 //pārbauda vai gājiens atbild spēlēs noteikumiem (visas parbaudes kopā)
 bool Sudoku::isValidMove(int row, int column, int number) {
+    if (isFixed(row, column)==1) {
+        return false;
+    }
     if (checkRow(row, number) &&
         checkColumn(column, number) &&
         checkBox(row, column, number)) {
