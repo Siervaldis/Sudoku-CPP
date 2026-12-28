@@ -126,3 +126,8 @@ void Sudoku::addMistake() {
 void Sudoku::resetMistakes() {
     mistakes = 0;
 }
+void Sudoku::clearNumber(int row, int column) {
+    if (isFixed(row, column)==0) {
+        board[row][column] = 0;
+    }
+}

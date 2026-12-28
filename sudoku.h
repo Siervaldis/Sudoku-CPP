@@ -24,6 +24,7 @@ public:
     int getMistakes();
     void addMistake();
     void resetMistakes();
+    void clearNumber(int row, int column);
 };
 
 #endif
