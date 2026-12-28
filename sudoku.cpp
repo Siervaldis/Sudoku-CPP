@@ -61,6 +61,9 @@ bool Sudoku::isValidMove(int row, int column, int number) {
     if (isFixed(row, column)==1) {
         return false;
     }
+    if (getNumber(row, column) == number) {
+        return true;
+    }
     if (checkRow(row, number) &&
         checkColumn(column, number) &&
         checkBox(row, column, number)) {
