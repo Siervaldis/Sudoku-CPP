@@ -52,6 +52,12 @@ bool Sudoku::checkBox(int row, int column, int number) {
 }
 //pārbauda vai gājiens atbild spēlēs noteikumiem (visas parbaudes kopā)
 bool Sudoku::isValidMove(int row, int column, int number) {
+
+    // Pārbauda, vai skaitlis ir atļautajā diapazonā.
+    if (number < 1 || number > 9) {
+        return false;
+    }
+
     if (isFixed(row, column)==1) {
         return false;
     }
