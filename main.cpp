@@ -31,15 +31,25 @@ int main(int argc, char *argv[]) {
     }
 
 
-    // Pārnes Sudoku spēles laukuma vērtības uz grafisko tabulu.
-    // Avots: https://doc.qt.io/qt-6/qtablewidget.html
+    // Aizpilda grafisko spēles laukumu.
+    // Avots: https://doc.qt.io/qt-6/qtablewidgetitem.html
     for (int i = 0; i < 9; i++) {
         for (int j = 0; j < 9; j++) {
+
             int number = sudoku.getNumber(i, j);
 
+            QTableWidgetItem *item = new QTableWidgetItem();
+
             if (number != 0) {
-                table->setItem(i, j, new QTableWidgetItem(QString::number(number)));
+                item->setText(QString::number(number));
             }
+
+            // Aizliedz sākotnēji doto skaitļu rediģēšanu.
+            if (sudoku.isFixed(i,j) == 1) {
+                item->setFlags(item->flags() & ~Qt::ItemIsEditable);
+            }
+
+            table->setItem(i, j, item);
         }
     }
 
